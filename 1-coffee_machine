@@ -1,36 +1,46 @@
-# coffee machine control
-
+# Coffee Machine control with error handling
 import tkinter as tk
+from tkinter import messagebox
 
-def cal_price(nb):
-    if nb >= 5:
-        return nb * 50 * 0.8
-    elif nb == 3 or nb == 4:
-        return nb * 50 * 0.9
+def calc_price (nb):
+    if (5<=nb):
+        return nb*50*0.8
+    elif (nb==3 or nb==4):
+        return nb*50*0.9
     else:
-        return nb * 50
+        return nb*50
+    
+def order_coffee():
+    name=champ_name.get()
+    try:
+        nb=int(champ_nb.get())
+    except ValueError:
+        messagebox.showerror("Error", "Please give a number")
+        return
+    if (nb<=0):
+        messagebox.showerror("Error","Give a number greater than 0") 
+        return
+    price = calc_price(nb)
+    result.config(text=f"Welcome{name}, The price is {price} US Dollars")
 
-def command():
-    name = champ.get()
-    nb = int(champ_nb.get())
-    price = cal_price(nb)
-    result.config(text=f"Welcome {name}, price: {price} DA")
-
-window = tk.Tk()
-window.title("Coffee machine")
+window=tk.Tk()
+window.title ("Coffee Machine")
 window.geometry("400x300")
 
-tk.Label(window, text="Your name:").pack()
-champ = tk.Entry(window)
-champ.pack()
+name = tk.Label(window, text="Enter your name")
+name.pack()
 
-tk.Label(window, text="How many coffees do you want?").pack()
-champ_nb = tk.Entry(window)
+champ_name= tk.Entry(window)
+champ_name.pack()
+
+nb = tk.Label(window, text="Enter the number of coffees")
+nb.pack()
+champ_nb=tk.Entry(window)
 champ_nb.pack()
 
-tk.Button(window, text="Confirm", command=command).pack()
-
 result = tk.Label(window, text="")
+btn = tk.Button(window, text="Confirm", command=order_coffee)
+btn.pack()
 result.pack()
 
 window.mainloop()
