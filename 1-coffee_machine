@@ -1,0 +1,36 @@
+# coffee machine control
+
+import tkinter as tk
+
+def cal_price(nb):
+    if nb >= 5:
+        return nb * 50 * 0.8
+    elif nb == 3 or nb == 4:
+        return nb * 50 * 0.9
+    else:
+        return nb * 50
+
+def command():
+    name = champ.get()
+    nb = int(champ_nb.get())
+    price = cal_price(nb)
+    result.config(text=f"Welcome {name}, price: {price} DA")
+
+window = tk.Tk()
+window.title("Coffee machine")
+window.geometry("400x300")
+
+tk.Label(window, text="Your name:").pack()
+champ = tk.Entry(window)
+champ.pack()
+
+tk.Label(window, text="How many coffees do you want?").pack()
+champ_nb = tk.Entry(window)
+champ_nb.pack()
+
+tk.Button(window, text="Confirm", command=command).pack()
+
+result = tk.Label(window, text="")
+result.pack()
+
+window.mainloop()
