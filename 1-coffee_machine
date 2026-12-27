@@ -4,11 +4,11 @@ from tkinter import messagebox
 
 def calc_price (nb):
     if (5<=nb):
-        return nb*50*0.8
+        return nb*0.5*0.8
     elif (nb==3 or nb==4):
-        return nb*50*0.9
+        return nb*0.5*0.9
     else:
-        return nb*50
+        return nb*0.5
     
 def order_coffee():
     name=champ_name.get()
